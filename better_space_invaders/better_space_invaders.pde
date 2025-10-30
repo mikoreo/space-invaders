@@ -7,7 +7,7 @@ float bossX = 250;
 float randomX1 = (float)(Math.random() * 501);
 float randomX2 = (float)(Math.random() * 501);
 float randomX3 = (float)(Math.random() * 501);
-float[] alienYArray = {0, 0, 0, 0};
+float[] alienYArray = {0, 0, 0,};
 float[] alienXArray = {randomX1,randomX2,randomX3};
 boolean[] alienAlive = {true,true,true};
 boolean shooting = false;
@@ -15,7 +15,7 @@ boolean bossShooting = false;
 float bulletX;
 int score;
 int lives = 3;
-int bossLives = 2;
+int bossLives = 10;
 int bossBarrierLives = 3;
 
 void setup(){
@@ -42,9 +42,9 @@ void draw(){
   }
   
   //boss bullet
-  if (score >= 5){
+  if (score >= 30){
     for(int i = 0; i < bossBullet; i++){
-              bossBulletY = bossBulletY + 0.25;
+              bossBulletY = bossBulletY + 0.50;
       line(bossBulletX+i*10, bossBulletY, bossBulletX+i*10, bossBulletY + 50);
     }
   }
@@ -52,6 +52,17 @@ void draw(){
     bossBulletY = 0;
     bossBulletX = random(width);
   }
+  
+  if (score >= 30) {
+  for (int i = 0; i < bossBullet; i++) {
+    float distanceToPlayer = dist(mouseX, 425, bossBulletX + i * 10, bossBulletY);
+    if (distanceToPlayer < 15) {
+      lives--;
+      bossBulletY = 0;
+      bossBulletX = random(width);
+    }
+  }
+}
 
   
   
@@ -75,17 +86,16 @@ void draw(){
   }
   
   //lives
-  if (score < 5 ){
   for (int i = 0; i < lives; i++) {
   fill(255, 0, 0);
-  ellipse(30 + i * 30, 25, 25, 25);
+  ellipse(30 + i * 30, 475, 25, 25);
   }
   if(lives == 0){
     noLoop();
     textSize(50);
-    text("game over", 140, 150);
+    text("game over", 140, 200);
   }
-  }
+  
 
 
   //collision dedection
@@ -101,7 +111,7 @@ void draw(){
           shooting = false;
           bulletY = 400;
           score ++;
-            if (score >= 3){
+            if (score >= 28){
               alienAlive[i] = false;
           }
         }
@@ -110,7 +120,7 @@ void draw(){
   }
   
   //score
-  if (score < 5){
+  if (score < 30){
   noFill();
   rect(360,10,100,60);
   fill(255,255,255);
@@ -122,7 +132,7 @@ void draw(){
   
   //boss barriers collision
   if(bossBarrierLives >= 0){
-  if(score >= 5){
+  if(score >= 30){
     if(shooting){
       float bossBarrierDist = dist(bulletX, bulletY, 250, 10);
       if(bossBarrierDist <= 125){
@@ -149,7 +159,7 @@ void draw(){
   }
   
   //boss barriers
-  if(score >= 5){
+  if(score >= 30){
     ellipse(bossBarrierX, 10, 460, 250);
   }
   
@@ -165,13 +175,13 @@ void draw(){
   }
   
   //bossfight
-  if(score >= 5){
+  if(score >= 30){
     fill(#48FF71);
   ellipse(bossX,1,450,250);
   }
   
   //collision detection boss
-  if(score >= 5){
+  if(score >= 30){
     if(shooting){
       float bossDistance = dist(bulletX, bulletY, 250, 1);
       if(bossDistance <= 125){
